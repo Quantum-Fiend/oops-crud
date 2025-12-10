@@ -1,0 +1,179 @@
+// Fonts
+@import url('https://fonts.googleapis.com/css?family=Nunito');
+
+// 1. Include functions first (so we can manipulate colors, SVGs, calc, etc)
+@import "bootstrap/scss/functions";
+
+// 2. Include any default variable overrides here
+$body-bg: #121212;
+$body-color: #e0e0e0;
+$primary: #6200ea;
+$secondary: #03dac6;
+$dark: #121212;
+$light: #e0e0e0;
+
+// Enable dark mode option if using Bootstrap 5.3+, though we are mocking manual dark mode
+$enable-gradients: true;
+$enable-shadows: true;
+
+// 3. Include remainder of required Bootstrap stylesheets
+@import "bootstrap/scss/variables";
+@import "bootstrap/scss/variables-dark";
+@import "bootstrap/scss/maps";
+@import "bootstrap/scss/mixins";
+@import "bootstrap/scss/root";
+
+// 4. Include optional Bootstrap components as needed
+@import "bootstrap/scss/utilities";
+@import "bootstrap/scss/reboot";
+@import "bootstrap/scss/type";
+@import "bootstrap/scss/images";
+@import "bootstrap/scss/containers";
+@import "bootstrap/scss/grid";
+@import "bootstrap/scss/tables";
+@import "bootstrap/scss/forms";
+@import "bootstrap/scss/buttons";
+@import "bootstrap/scss/transitions";
+@import "bootstrap/scss/dropdown";
+@import "bootstrap/scss/button-group";
+@import "bootstrap/scss/nav";
+@import "bootstrap/scss/navbar";
+@import "bootstrap/scss/card";
+@import "bootstrap/scss/accordion";
+@import "bootstrap/scss/breadcrumb";
+@import "bootstrap/scss/pagination";
+@import "bootstrap/scss/badge";
+@import "bootstrap/scss/alert";
+@import "bootstrap/scss/progress";
+@import "bootstrap/scss/list-group";
+@import "bootstrap/scss/close";
+@import "bootstrap/scss/toasts";
+@import "bootstrap/scss/modal";
+@import "bootstrap/scss/tooltip";
+@import "bootstrap/scss/popover";
+@import "bootstrap/scss/carousel";
+@import "bootstrap/scss/spinners";
+@import "bootstrap/scss/offcanvas";
+@import "bootstrap/scss/placeholders";
+@import "bootstrap/scss/helpers";
+
+// 5. Add additional custom code here
+
+// Glassmorphism Variables
+$card-bg: rgba(30, 30, 30, 0.7);
+$card-border: rgba(255, 255, 255, 0.1);
+$card-blur: 20px;
+
+// Styling Overrides
+body {
+    background: linear-gradient(135deg, #09121d, #162430, #1f2f3d);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+// Navbar
+.navbar {
+    background: $card-bg !important;
+    backdrop-filter: blur($card-blur);
+    border-bottom: 1px solid $card-border;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+
+    .navbar-brand,
+    .nav-link {
+        color: rgba(255, 255, 255, 0.9) !important;
+
+        &:hover {
+            color: $secondary !important;
+        }
+    }
+}
+
+// Cards
+.card {
+    background: $card-bg;
+    backdrop-filter: blur($card-blur);
+    border: 1px solid $card-border;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+
+    .card-header {
+        background-color: rgba(255, 255, 255, 0.03);
+        border-bottom: 1px solid $card-border;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $secondary;
+        font-weight: 700;
+    }
+
+    .card-body {
+        color: #ddd;
+    }
+}
+
+// Form Controls
+.form-control {
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+
+    &:focus {
+        background-color: rgba(0, 0, 0, 0.5);
+        border-color: $secondary;
+        color: #fff;
+        box-shadow: 0 0 0 0.25rem rgba($secondary, 0.25);
+    }
+
+    &::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+}
+
+// Tables
+.table {
+    --bs-table-color: #ddd;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: rgba(255, 255, 255, 0.1);
+
+    th {
+        color: $secondary;
+        border-bottom-width: 2px;
+    }
+
+    tbody tr:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+}
+
+// Modals
+.modal-content {
+    background-color: #1e1e1e;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+
+    .modal-header,
+    .modal-footer {
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-close-white {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+}
+
+// Buttons
+.btn-primary {
+    @include button-variant($primary, $primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+    &:hover {
+        box-shadow: 0 6px 12px rgba(88, 30, 219, 0.5);
+        transform: translateY(-1px);
+    }
+}
+
+.pagination {
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-color: rgba(255, 255, 255, 0.1);
+    --bs-pagination-color: #e0e0e0;
+    --bs-pagination-active-bg: #{$primary};
+    --bs-pagination-active-border-color: #{$primary};
+}
